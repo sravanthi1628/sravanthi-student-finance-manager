@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>💰 Student Finance Manager</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      padding: 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+    }
+    h1 {
+      text-align: center;
+      color: #28a745;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #28a745;
+      border: none;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+    table {
+      width: 100%;
+      margin-top: 10px;
+      border-collapse: collapse;
+    }
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+    th, td {
+      padding: 10px;
+      text-align: left;
+    }
+    #budget-summary {
+      background: #f9f9f9;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💰 Student Finance Manager</h1>
+
+    <!-- Expense Entry -->
+    <div class="card">
+      <h3>Add Expense</h3>
+      <label for="amount">Amount (₹)</label>
+      <input type="number" id="amount" placeholder="Enter amount" />
+
+      <label for="category">Category</label>
+      <select id="category">
+        <option>Food</option>
+        <option>Transport</option>
+        <option>Rent</option>
+        <option>Books</option>
+        <option>Other</option>
+      </select>
+
+      <label for="description">Description</label>
+      <input type="text" id="description" placeholder="e.g., Hostel canteen lunch" />
+
+      <button onclick="addExpense()">➕ Add Expense</button>
+    </div>
+
+    <!-- Recent Expenses Table -->
+    <div class="card">
+      <h3>🧾 Recent Expenses</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Amount (₹)</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="expense-table">
+          <!-- Expenses will appear here -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Budget Summary -->
+    <div class="card">
+      <h3>📊 Budget Summary</h3>
+      <div id="budget-summary">
+        Total Spent: ₹<span id="total">0</span><br>
+        Monthly Limit: ₹<span id="limit">50000</span><br>
+        Remaining: ₹<span id="remaining">50000</span><br>
+        <span id="alert" style="color:red; font-weight:bold;"></span>
+      </div>
+    </div>
+
+    <!-- Predictive Analytics Placeholder -->
+    <div class="card">
+      <h3>📈 Predictive Analysis</h3>
+      <p>(Coming soon) Get forecasts for future spending based on current patterns.</p>
+    </div>
+  </div>
+
+  <script>
+    const limit = 5000;
+    let total = 0;
+
+    function addExpense() {
+      const amount = parseFloat(document.getElementById('amount').value);
+      const category = document.getElementById('category').value;
+      const description = document.getElementById('description').value;
+      const date = new Date().toLocaleDateString();
+
+      if (!amount || !description) {
+        alert("Please fill all fields.");
+        return;
+      }
+
+      // Add to table
+      const table = document.getElementById('expense-table');
+      const row = table.insertRow();
+      
+      // Update budget summary
+      total += amount;
+      const remaining = limit - total;
+      document.getElementById('total').textContent = total;
+      document.getElementById('remaining').textContent = remaining;
+
+      const alertBox = document.getElementById('alert');
+      if (remaining < 0) {
+        alertBox.textContent = "⚠ Budget limit exceeded!";
+      } else {
+        alertBox.textContent = "";
+      }
+
+      // Clear inputs
+      document.getElementById('amount').value = "";
+      document.getElementById('description').value = "";
+    }
+  </script>
+</body>
+</html>
